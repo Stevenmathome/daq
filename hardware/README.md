@@ -15,7 +15,7 @@ Open `daq-rev-b/DAQ Rev B.kicad_pro` in KiCad 9. The folder name has no spaces. 
 | `daq-rev-b/fab/gerbers/` | The same Gerbers unpacked |
 | `daq-rev-b/fab/DAQ_RevB_BOM_JLCPCB.csv` | JLCPCB BOM. The Teensy is not on it |
 | `daq-rev-b/fab/DAQ_RevB_CPL_JLCPCB.csv` | JLCPCB pick-and-place |
-| `daq-rev-b/fab/DAQ_RevB_BOM_full.csv` | BOM with manufacturer part numbers |
+| `daq-rev-b/fab/DAQ_RevB_BOM_full.csv` | BOM with manufacturer part numbers (reference only, do not upload to JLCPCB) |
 | `daq-rev-b/docs/DAQ_RevB_docs.pdf` | Eight-sheet drawing set, including the first-power checklist |
 | `daq-rev-b/docs/DAQ_RevB_S02`–`S08` `.kicad_sch` | Drawing-sheet sources. The schematic links them |
 | `daq-rev-b/docs/png/` | PNG previews of those sheets |
@@ -34,4 +34,4 @@ Open `daq-rev-b/DAQ Rev B.kicad_pro` in KiCad 9. The folder name has no spaces. 
 - Size the 12 V supply for 15 A or more. Each valve channel is up to 2 A, and all seven on is 14 A.
 - F1 is a Littelfuse 178.6165.0002 ATO/ATC blade-fuse holder (LCSC C207061) on the front edge. The holder is on the JLCPCB BOM. The fuse is not: fit a standard 20 A ATO/ATC fuse after assembly. If it blows, pull it and replace it from the front edge. The fuse body stands about 20 mm off the board. If the board mounts components-down toward the L-bracket, use standoffs about 25 mm long so the fuse clears the bracket.
 
-Check the JLCPCB placement preview before paying. Look at Q1–Q8 pin 1, U3–U8 pin 1, electrolytic polarity, diode cathodes, and the Phoenix terminal orientation.
+Check the JLCPCB placement preview before paying. Look at Q1–Q8 pin 1, U3–U8 pin 1, electrolytic polarity, diode cathodes, and the screw terminal orientation (Kefa KF128 terminals since Nov 27 2026).
