@@ -1,3 +1,117 @@
+# DAQ Rev B - current fab state (updated Sun Dec 27 2026, CST)
+
+**Read this section first.** It describes the files as they are now, after the JLCPCB ordering work on Nov 27 2026. The older sections below (v4, v3, v2, Phase 2) are kept as history. Where they mention Phoenix screw terminals, HX711 LCSC C43656, or the earlier CPL rotations, **this section wins**.
+
+The schematic, copper, footprints and Gerbers did not change on Nov 27. Only the assembly BOM and the pick-and-place (CPL) file changed. The KiCad footprint names still start with `TerminalBlock_Phoenix_...` because the land pattern (2.54 mm pitch, and 5.08 mm for J16) was kept; the parts fitted are Kefa KF128.
+
+## What changed on Nov 27 2026
+
+1. **Screw terminals: Phoenix -> Kefa KF128** (Steven chose this to cut cost; the KF128 parts fit the existing footprints). All 32 screw terminals:
+
+| Designators | Qty | Part | LCSC | Was |
+|---|---|---|---|---|
+| J1-J15, J20-J22 | 18 | KF128-2.54-2P | **C474920** | Phoenix 1725656, C3029316 |
+| J23-J28 | 6 | KF128-2.54-3P | **C474921** | Phoenix 1725669, C5288763 |
+| J17-J19, J29-J32 | 7 | KF128-2.54-4P | **C474922** | Phoenix 1725672, C3816889 |
+| J16 (12 V input) | 1 | KF128-5.08-2P-AA | **C474952** | already Kefa, unchanged |
+
+   Kefa KF128 2.54 mm is rated 8 A, 130 V, 18-26 AWG (LCSC data, Dec 27 2026).
+
+2. **HX711 (U3-U5): LCSC C43656 -> C6705483.** Both numbers are the same Avia Semicon HX711 in SOP-16. JLC preferred C6705483, which had more stock.
+
+3. **CPL centroid fix for all 32 terminals.** The KiCad through-hole terminal footprints have their origin at pin 1, so JLC placed the parts offset. Each terminal's Mid X / Mid Y was moved to the centre of its pin row. Terminal rotations did not change.
+
+4. **CPL rotation fixes**, found by comparing the EasyEDA/JLC footprint pin positions with the KiCad pads (JLC rotation is counter-clockwise viewed from the top): Q1-Q7 90 -> 0, Q8 180 -> 90, Q10 0 -> 270, C1 270 -> 90, C20 180 -> 0. U2 kept rotation 180 but its centroid moved (94.46 -> 91.92 in X). U3-U5 (270), U6-U8 (180), the diodes and F1 were checked and left unchanged.
+
+5. `fab/DAQ_RevB_BOM_full.csv` was brought in line with `fab/DAQ_RevB_BOM_JLCPCB.csv` on Dec 27 2026 (same LCSC numbers for every designator). Its stock and price columns for the changed rows are LCSC values read on Dec 27 2026; the other rows keep their Nov 22 values.
+
+## Current BOM (matches both `fab/DAQ_RevB_BOM_JLCPCB.csv` and `fab/DAQ_RevB_BOM_full.csv`)
+
+| Designators | Part | LCSC |
+|---|---|---|
+| C1, C20 | 100uF 25V electrolytic | C4747965 |
+| C2, C17, C19 | 10uF 25V 0805 | C15850 |
+| C3-C16, C18, C21-C27 | 100nF 0603 | C14663 |
+| D1-D7 | M7 (1N4007, SMA) | C95872 |
+| D8, D10 | BZT52C15 | C2104 |
+| D9 | B5819W | C8598 |
+| F1 | ATO/ATC blade fuse holder (20 A fuse user supplied) | C207061 |
+| J1-J15, J20-J22 | KF128-2.54-2P | C474920 |
+| J16 | KF128-5.08-2P-AA | C474952 |
+| J17-J19, J29-J32 | KF128-2.54-4P | C474922 |
+| J23-J28 | KF128-2.54-3P | C474921 |
+| Q1-Q7 | AO3400A | C20917 |
+| Q8, Q10 | AON6407 | C7603355 |
+| R1, R4, R7, R8, R12, R13, R14, R38 | 1k | C21190 |
+| 10k resistors (23) | 10k | C25804 |
+| R24, R26, R28, R30, R32, R34 | 20k | C4184 |
+| R35, R36 | 100k | C25803 |
+| U2 | R-78E5.0-1.0 | C22371890 |
+| U3-U5 | HX711 | C6705483 |
+| U6-U8 | MAX31856 | C116632 |
+
+Not placed by JLC: U1 Teensy 4.1 and its two 1x24 female sockets (Steven fits them), the 20 A ATO fuse, and SJ1-SJ3 (copper solder jumpers, default 80 SPS).
+
+## Current CPL (`fab/DAQ_RevB_CPL_JLCPCB.csv`): every row that changed on Nov 27
+
+Coordinates are mm in the CPL file's frame. 44 of 125 rows changed; all other rows are identical to the earlier file.
+
+| Designator | Old Mid X, Mid Y | Old rot | Current Mid X, Mid Y | Current rot | Change |
+|---|---|---|---|---|---|
+| C1 | 83.5000, -128.0000 | 270 | 83.5000, -128.0000 | 90 | rotation |
+| C20 | 104.0000, -126.5000 | 180 | 104.0000, -126.5000 | 0 | rotation |
+| J1 | 144.3125, -131.0553 | 90 | 144.3125, -129.7853 | 90 | centroid |
+| J2 | 144.6525, -123.4100 | 90 | 144.6525, -122.1400 | 90 | centroid |
+| J3 | 144.6525, -115.8200 | 90 | 144.6525, -114.5500 | 90 | centroid |
+| J4 | 144.6525, -108.2300 | 90 | 144.6525, -106.9600 | 90 | centroid |
+| J5 | 144.6525, -100.6400 | 90 | 144.6525, -99.3700 | 90 | centroid |
+| J6 | 144.4600, -93.0900 | 90 | 144.4600, -91.8200 | 90 | centroid |
+| J7 | 144.4600, -85.5000 | 90 | 144.4600, -84.2300 | 90 | centroid |
+| J8 | 88.0400, -18.5000 | 180 | 86.7700, -18.5000 | 180 | centroid |
+| J9 | 81.0400, -18.4600 | 180 | 79.7700, -18.4600 | 180 | centroid |
+| J10 | 67.0400, -18.5000 | 180 | 65.7700, -18.5000 | 180 | centroid |
+| J11 | 74.0400, -18.5000 | 180 | 72.7700, -18.5000 | 180 | centroid |
+| J12 | 46.0000, -18.5000 | 180 | 44.7300, -18.5000 | 180 | centroid |
+| J13 | 53.0000, -18.5000 | 180 | 51.7300, -18.5000 | 180 | centroid |
+| J14 | 60.0000, -18.4600 | 180 | 58.7300, -18.4600 | 180 | centroid |
+| J15 | 95.0400, -18.4600 | 180 | 93.7700, -18.4600 | 180 | centroid |
+| J16 | 110.0000, -137.0000 | 180 | 107.4600, -137.0000 | 180 | centroid |
+| J17 | 20.5000, -109.8400 | 270 | 20.5000, -113.6500 | 270 | centroid |
+| J18 | 20.5000, -96.8000 | 270 | 20.5000, -100.6100 | 270 | centroid |
+| J19 | 20.5000, -82.8800 | 270 | 20.5000, -86.6900 | 270 | centroid |
+| J20 | 104.5000, -18.5000 | 180 | 103.2300, -18.5000 | 180 | centroid |
+| J21 | 112.4500, -18.6375 | 180 | 111.1800, -18.6375 | 180 | centroid |
+| J22 | 120.0400, -18.6375 | 180 | 118.7700, -18.6375 | 180 | centroid |
+| J23 | 20.5400, -68.0000 | 270 | 20.5400, -70.5400 | 270 | centroid |
+| J24 | 20.5400, -58.0000 | 270 | 20.5400, -60.5400 | 270 | centroid |
+| J25 | 20.5400, -48.0400 | 270 | 20.5400, -50.5800 | 270 | centroid |
+| J26 | 20.5400, -38.0800 | 270 | 20.5400, -40.6200 | 270 | centroid |
+| J27 | 20.5400, -28.0800 | 270 | 20.5400, -30.6200 | 270 | centroid |
+| J28 | 20.5400, -17.5800 | 270 | 20.5400, -20.1200 | 270 | centroid |
+| J29 | 49.3800, -139.5000 | 0 | 53.1900, -139.5000 | 0 | centroid |
+| J30 | 61.3400, -139.5000 | 0 | 65.1500, -139.5000 | 0 | centroid |
+| J31 | 73.3800, -139.5000 | 0 | 77.1900, -139.5000 | 0 | centroid |
+| J32 | 36.0000, -139.5000 | 0 | 39.8100, -139.5000 | 0 | centroid |
+| Q1 | 121.7150, -132.4600 | 90 | 121.7150, -132.4600 | 0 | rotation |
+| Q2 | 121.7150, -124.4600 | 90 | 121.7150, -124.4600 | 0 | rotation |
+| Q3 | 121.6525, -117.4100 | 90 | 121.6525, -117.4100 | 0 | rotation |
+| Q4 | 121.5900, -109.4100 | 90 | 121.5900, -109.4100 | 0 | rotation |
+| Q5 | 121.7150, -101.9600 | 90 | 121.7150, -101.9600 | 0 | rotation |
+| Q6 | 121.5900, -94.4100 | 90 | 121.5900, -94.4100 | 0 | rotation |
+| Q7 | 121.7150, -86.9600 | 90 | 121.7150, -86.9600 | 0 | rotation |
+| Q8 | 130.0000, -139.5000 | 180 | 130.0000, -139.5000 | 90 | rotation |
+| Q10 | 141.0000, -139.5000 | 0 | 141.0000, -139.5000 | 270 | rotation |
+| U2 | 94.4600, -136.0000 | 180 | 91.9200, -136.0000 | 180 | centroid |
+
+The corrected placement preview was checked in JLCPCB's viewer on Nov 27 2026 and looked right. Still worth a look at JLC's pre-solder photo confirmation: the Q8/Q10 centre pad orientation.
+
+## Which files to trust
+
+- Upload to JLCPCB: `fab/DAQ_RevB_gerbers.zip`, `fab/DAQ_RevB_BOM_JLCPCB.csv`, `fab/DAQ_RevB_CPL_JLCPCB.csv`. Do not upload `DAQ_RevB_BOM_full.csv`; it is the reference BOM with manufacturer part numbers.
+- `docs/DAQ_RevB_docs.pdf` and the drawing sheets were generated before Nov 27 and may still name Phoenix terminals in their parts notes. The BOM files above are authoritative for parts.
+- Order status as of Nov 27 2026: Steven submitted the JLCPCB order with review-before-buy (5 bare boards, 2 assembled) and will share the reviewed quote before paying.
+
+---
 # DAQ Rev B v4 - integration / usability review (Sun Nov 22 2026, ~8:47 PM CST)
 KiCad 9.0.2. The DAQ 2 originals are untouched (hash-verified: pcb 94a719cee704126c, sch 1799c0af904a158e, pro af384d143baca7c9).
 
